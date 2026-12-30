@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Cata</title>
+<meta name="description" content="Una sorpresa bajo el mar. Ábrela y sube el volumen.">
+<meta name="theme-color" content="#7fd0cb">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Para Cata">
+<meta property="og:description" content="Una sorpresa bajo el mar. Ábrela y sube el volumen.">
+<meta property="og:url" content="https://jvsasesoriaempresarialcontableyf.github.io/para-cata/">
+<meta property="og:image" content="https://jvsasesoriaempresarialcontableyf.github.io/para-cata/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="icono.png"><link rel="icon" href="icono.png">
+<style>
+@font-face { font-family:Grandstander; font-weight:700; font-display:swap; src:url(letra.woff2) format("woff2"); }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { margin:0; height:100%; overflow:hidden; background:#7fd0cb; color:#33283f; font:700 20px/1.25 Grandstander,"Trebuchet MS",sans-serif; }
+#tarjeta { position:fixed; inset:0; width:100%; height:100%; border:0; display:block; }
+#carga { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; gap:18px; padding:24px; text-align:center; background:#7fd0cb; transition:opacity .5s, visibility .5s; }
+#carga.listo { opacity:0; visibility:hidden; } #carga p { margin:0; }
+#carga i { width:64px; height:60px; border-radius:50% 47% 53% 48%; background:#fff4ec; box-shadow:inset -8px -10px 0 #f6d9cf, 0 10px 18px rgba(20,60,70,.25); animation:amasa .9s ease-in-out infinite alternate; }
+@keyframes amasa { to { transform:scale(1.16,.86); } }
+#acciones { display:none; gap:12px; justify-items:center; } #acciones.ver { display:grid; }
+#acciones button, #acciones a { font:inherit; font-size:18px; color:inherit; text-decoration:none; border:0; cursor:pointer; min-height:52px; padding:13px 22px 16px; border-radius:26px; background:#ffc95c; box-shadow:inset 0 -5px 0 #e8a32e; }
+@media (prefers-reduced-motion:reduce) { #carga i { animation:none; } }
+</style>
+</head>
+<body>
+<iframe id="tarjeta" title="Tarjeta de cumpleaños para Cata" allow="autoplay; fullscreen" allowfullscreen></iframe>
+<div id="carga" role="status"><i></i><p id="estado">Amasando tu sorpresa…</p><div id="acciones"><button type="button" id="otra-vez">Volver a intentar</button><a id="aparte" target="_blank" rel="noopener">Abrir en otra pestaña</a></div></div>
+<script>
+(function () {
+  var URL_TARJETA = 'https://script.google.com/macros/s/AKfycbxliwY8vjEFTb7u7LFsV62rNHOkZGVKFU83jCWtNAIiF4Ivzc-0xk0KAsXdGsjoigJW/exec', $ = function (i) { return document.getElementById(i); }, marco = $('tarjeta'), reloj;
+  function abrir() {
+    $('acciones').className = ''; $('estado').textContent = 'Amasando tu sorpresa…'; $('carga').className = ''; clearTimeout(reloj);
+    reloj = setTimeout(function () { $('estado').textContent = 'La conexión está un poco lenta'; $('acciones').className = 'ver'; }, 25000);
+    marco.src = URL_TARJETA + '?v=' + Date.now();
+  }
+  marco.addEventListener('load', function () { if (!marco.getAttribute('src')) return; clearTimeout(reloj); setTimeout(function () { $('carga').className = 'listo'; }, 900); });
+  $('aparte').href = URL_TARJETA; $('otra-vez').addEventListener('click', abrir); abrir();
+})();
+</script>
+</body>
+</html>
